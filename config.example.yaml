@@ -1,0 +1,35 @@
+llm:
+  provider: openai
+  api_key: ${LLM_API_KEY}
+  model: gpt-4o
+  max_tokens: 4096
+  temperature: 0.2
+
+agents:
+  planning:
+    max_tasks_per_run: 10
+    risk_threshold: 0.7
+  context:
+    index_backend: faiss
+    cache_ttl_hours: 24
+    max_context_tokens: 128000
+  refactor:
+    strategy: incremental
+    max_files_per_pr: 5
+    chain_of_thought: true
+  validation:
+    run_tests: true
+    run_lint: true
+    run_type_check: true
+    timeout_seconds: 300
+
+git:
+  auto_commit: false
+  branch_prefix: "evolver/"
+  pr_auto_create: true
+
+vector:
+  backend: faiss
+  embedding_model: text-embedding-3-small
+  chunk_size: 512
+  overlap: 64
